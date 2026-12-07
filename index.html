@@ -1,557 +1,235 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100c0b">
+  <meta name="description" content="Solas Rua Games is pausing its Irish story game to focus on a first-person horror project in Unreal Engine.">
+  <title>Solas Rua Games</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #100c0b;
+      --bone: #f0dfc9;
+      --rust: #db7762;
+      --ash: #c3ad9c;
+      --line: #61473b;
+      background: var(--ink);
+      color: var(--bone);
+      font-family: system-ui, sans-serif;
+    }
 
-<title>Rua</title>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; min-width: 0; }
 
-<meta name="description" content="A Firewatch-inspired narrative exploration game inspired by Ireland’s Atlantic landscapes. Target: Winter 2028." />
+    .site {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding-inline: clamp(1.25rem, 6vw, 6.5rem);
+      overflow: clip;
+      background:
+        radial-gradient(ellipse at 68% 72%, #351b16 0%, transparent 58%),
+        linear-gradient(110deg, #17120f, #100c0b 66%);
+    }
 
-<style>
+    .site::before, .site::after {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      pointer-events: none;
+    }
 
-:root{
-  --bg0:#0b0b12;
-  --bg1:#101018;
-  --ink:#f4efe8;
-  --muted:rgba(244,239,232,.74);
-  --glass:rgba(10,10,18,.48);
-  --accent:#ffb36b;
-  --accent2:#ff6b6b;
-  --shadow:0 18px 55px rgba(0,0,0,.45);
-  --radius:22px;
-  --max:1080px;
-}
+    .site::before {
+      background:
+        repeating-linear-gradient(94deg, transparent 0 42px, #100a0866 43px 45px, transparent 47px 87px),
+        repeating-linear-gradient(84deg, transparent 0 17px, #f8ad7614 19px, transparent 21px 31px, #0d080651 34px 43px),
+        repeating-linear-gradient(100deg, transparent 0 3px, #0b070636 4px 5px, transparent 7px 12px),
+        radial-gradient(ellipse at 92% 70%, #783023, #45221a 34%, transparent 72%);
+      mask-image: linear-gradient(90deg, transparent 8%, #0009 48%, #000);
+    }
 
-*{box-sizing:border-box}
-html,body{height:100%}
+    .site::after {
+      background: radial-gradient(ellipse at 65% 58%, transparent 22%, #0c09069c 100%);
+    }
 
-body{
-  margin:0;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
-  color:var(--ink);
-  background:
-    radial-gradient(1100px 800px at 20% 10%, rgba(255,179,107,.18), transparent 55%),
-    radial-gradient(1200px 700px at 80% 20%, rgba(255,107,107,.14), transparent 55%),
-    linear-gradient(180deg, #07070c 0%, #0b0b12 30%, #07070c 100%);
-  overflow-x:hidden;
-}
+    @media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+      .site[data-pointer-active]::after {
+        background:
+          radial-gradient(ellipse 20rem 15rem at var(--pointer-x) var(--pointer-y), #c0634338, transparent),
+          radial-gradient(ellipse at 65% 58%, transparent 22%, #0c09069c 100%);
+      }
+    }
 
-/* Grain */
+    .masthead, .footer {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding-block: 1.25rem;
+    }
 
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
-  opacity:.10;
-  pointer-events:none;
-  mix-blend-mode:overlay;
-}
+    .masthead { border-bottom: 1px solid var(--line); }
+    .footer { border-top: 1px solid var(--line); }
 
-/* Layout */
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .9rem;
+      margin: 0;
+      font-size: .875rem;
+      font-weight: 720;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
 
-.wrap{
-  width:min(var(--max),100%);
-  margin:auto;
-  position:relative;
-}
+    .brand::before {
+      content: "";
+      width: .65rem;
+      height: .65rem;
+      border: 1px solid var(--rust);
+      transform: rotate(45deg);
+    }
 
-.hero{
-  min-height:78vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:40px 18px 70px;
-  position:relative;
-}
+    main {
+      display: grid;
+      align-items: center;
+      flex: 1;
+      padding-block: clamp(4.5rem, 11vh, 9.5rem);
+    }
 
-header{
-  display:flex;
-  justify-content:center;
-  padding-bottom:24px;
-}
+    .hero {
+      display: grid;
+      justify-items: start;
+      gap: clamp(1.25rem, 3vw, 2rem);
+    }
 
-.logo{
-  width:180px;
-  filter:drop-shadow(0 12px 26px rgba(0,0,0,.6));
-}
+    h1 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(2.15rem, 6vw, 5.25rem);
+      line-height: .99;
+      letter-spacing: -.055em;
+      text-shadow: 0 .11em .25em #0805046b;
+    }
 
-/* Cards */
+    h1 span { display: block; }
+    h1 .darker { color: var(--rust); }
 
-.card{
-  border-radius:var(--radius);
-  border:1px solid rgba(255,255,255,.1);
-  background:linear-gradient(180deg, rgba(18,18,28,.48), rgba(10,10,18,.30));
-  box-shadow:var(--shadow);
-  overflow:hidden;
-}
+    .intro {
+      max-width: 54ch;
+      margin: 0;
+      color: var(--ash);
+      font-size: clamp(1rem, 1.5vw, 1.125rem);
+      line-height: 1.65;
+    }
 
-.cardInner{
-  padding:24px;
-}
+    .production {
+      display: grid;
+      gap: .55rem;
+      width: min(100%, 15rem);
+    }
 
-/* Hero */
+    .production label {
+      color: var(--ash);
+      font-size: .875rem;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
 
-.heroCard{
-  border-radius:var(--radius);
-  background:linear-gradient(180deg, rgba(18,18,28,.56), rgba(10,10,18,.36));
-  border:1px solid rgba(255,255,255,.1);
-  box-shadow:var(--shadow);
-}
+    .progress-track { position: relative; }
 
-.heroGrid{
-  display:grid;
-  grid-template-columns:1.1fr .9fr;
-}
+    .progress-track progress {
+      display: block;
+      width: 100%;
+      height: .35rem;
+      appearance: none;
+      border: 0;
+      border-radius: 1rem;
+      background: var(--line);
+    }
 
-@media(max-width:860px){
-  .heroGrid{grid-template-columns:1fr}
-}
+    .progress-track progress::-webkit-progress-bar {
+      border-radius: inherit;
+      background: var(--line);
+    }
 
-.heroText{
-  padding:34px;
-}
+    .progress-track::before {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: 0;
+      content: "";
+      width: .65rem;
+      height: .65rem;
+      border-radius: 50%;
+      background: var(--rust);
+      box-shadow: 0 0 .7rem #db776284;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
 
-.kicker{
-  display:flex;
-  gap:10px;
-  font-size:12px;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  color:rgba(255,255,255,.7);
-}
+    .engine {
+      margin: 0;
+      color: var(--ash);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
 
-.dot{
-  width:8px;
-  height:8px;
-  border-radius:99px;
-  background:radial-gradient(circle,#fff,var(--accent));
-  box-shadow:0 0 16px rgba(255,179,107,.6);
-}
+    @media (max-width: 44rem) {
+      .footer { flex-wrap: wrap; gap: .6rem 1.25rem; }
+      main { padding-block: max(4.5rem, 12svh); }
+      .site::before { mask-image: linear-gradient(110deg, transparent 8%, #0008 53%, #000); }
+    }
 
-h1{
-  margin:16px 0 12px;
-  font-size:clamp(36px,4vw,58px);
-}
-
-.lead{
-  color:rgba(244,239,232,.8);
-  line-height:1.7;
-  max-width:60ch;
-}
-
-.ctaRow{
-  display:flex;
-  gap:12px;
-  margin-top:20px;
-  flex-wrap:wrap;
-}
-
-/* Buttons */
-
-.btn{
-  padding:12px 16px;
-  border-radius:999px;
-  border:1px solid rgba(255,255,255,.16);
-  background:rgba(0,0,0,.25);
-  color:var(--ink);
-  text-decoration:none;
-  font-weight:600;
-  transition:.15s;
-}
-
-.btn:hover{
-  transform:translateY(-1px);
-  background:rgba(0,0,0,.35);
-}
-
-.btnPrimary{
-  background:linear-gradient(180deg, rgba(255,179,107,.25), rgba(255,107,107,.12));
-  border-color:rgba(255,179,107,.45);
-}
-
-/* Visual */
-
-.heroVisual{
-  min-height:320px;
-  overflow:hidden;
-  position:relative;
-  border-left:1px solid rgba(255,255,255,.1);
-}
-
-.heroVisual img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  filter:saturate(1.05) contrast(1.05);
-}
-
-/* Timeline */
-
-.timelineWrap{
-  max-width:var(--max);
-  margin:0 auto 36px;
-  padding:0 18px;
-}
-
-.timeline{
-  background:linear-gradient(180deg, rgba(18,18,28,.52), rgba(10,10,18,.34));
-  border:1px solid rgba(255,255,255,.1);
-  border-radius:18px;
-  padding:18px;
-  box-shadow:var(--shadow);
-}
-
-.timelineTitle{
-  display:flex;
-  justify-content:space-between;
-  font-size:12px;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  color:rgba(255,255,255,.7);
-  margin-bottom:12px;
-}
-
-.timelineBar{
-  height:12px;
-  background:rgba(255,255,255,.08);
-  border-radius:999px;
-  overflow:hidden;
-}
-
-.timelineFill{
-  width:42%;
-  height:100%;
-  background:linear-gradient(90deg,#ffb36b,#ff8f6b,#ff6b6b);
-  border-radius:999px;
-  position:relative;
-  box-shadow:0 0 18px rgba(255,179,107,.6);
-}
-
-.timelineDot{
-  position:absolute;
-  right:-6px;
-  top:50%;
-  transform:translateY(-50%);
-  width:16px;
-  height:16px;
-  background:radial-gradient(circle,#fff,var(--accent));
-  border-radius:99px;
-}
-
-.timelineLabels{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  margin-top:10px;
-  font-size:12px;
-  color:rgba(255,255,255,.55);
-}
-
-.timelineLabels span{
-  text-align:center;
-}
-
-.timelineLabels .active{
-  color:var(--accent);
-  font-weight:600;
-}
-
-/* Sections */
-
-main{
-  padding:0 18px 80px;
-}
-
-.section{
-  max-width:var(--max);
-  margin:auto;
-  padding-top:32px;
-}
-
-.sectionGrid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:18px;
-}
-
-@media(max-width:920px){
-  .sectionGrid{grid-template-columns:1fr}
-}
-
-h2{
-  margin-bottom:10px;
-}
-
-.p{
-  line-height:1.7;
-  color:rgba(244,239,232,.78);
-}
-
-.media{
-  aspect-ratio:16/10;
-  overflow:hidden;
-}
-
-.media img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-
-/* Footer */
-
-footer{
-  max-width:var(--max);
-  margin:auto;
-  padding:24px 18px 0;
-  border-top:1px solid rgba(255,255,255,.1);
-  color:rgba(255,255,255,.55);
-  font-size:13px;
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:10px;
-}
-
-html{scroll-behavior:smooth}
-
-</style>
+    @media (forced-colors: active) {
+      .progress-track progress { border: 1px solid GrayText; }
+      .progress-track::before { border: 2px solid CanvasText; }
+    }
+  </style>
 </head>
-
 <body>
-
-<section class="hero">
-
-<div class="wrap">
-
-<header>
-  <img class="logo" src="images/logo.png" alt="Rua Logo">
-</header>
-
-<div class="heroCard">
-
-<div class="heroGrid">
-
-<div class="heroText">
-
-<div class="kicker">
-  <span class="dot"></span>
-  Firewatch-inspired • Solo Developer
-</div>
-
-<h1>Rua</h1>
-
-<p class="lead">
-A first-person narrative exploration game inspired by Ireland’s Atlantic
-coastlines, forests, and quiet rural spaces.
-
-<br><br>
-
-Built around atmosphere, movement, and emotional pacing.
-
-<br><br>
-
-Target Release: <strong>Winter 2028</strong>
-</p>
-
-<div class="ctaRow">
-  <a class="btn btnPrimary" href="#timeline">Timeline</a>
-  <a class="btn" href="#progress">February 2026</a>
-  <a class="btn" href="#vision">Vision</a>
-</div>
-
-</div>
-
-<div class="heroVisual">
-  <img src="images/firewatch.png" alt="Mood reference">
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<main>
-
-<!-- Timeline -->
-
-<section class="timelineWrap" id="timeline">
-
-<div class="timeline">
-
-<div class="timelineTitle">
-  <span>Development Timeline</span>
-  <span>Release: Winter 2028</span>
-</div>
-
-<div class="timelineBar">
-  <div class="timelineFill">
-    <div class="timelineDot"></div>
+  <div class="site">
+    <header class="masthead">
+      <p class="brand">Solas Rua Games</p>
+    </header>
+    <main>
+      <div class="hero">
+        <h1><span>A move to</span> <span class="darker">something darker</span></h1>
+        <p class="intro">We’ve paused development on our Unity-based Irish story game and plan to return to it. For now, we’re adapting the code and systems we’ve built for a more focused first-person horror game in Unreal Engine.</p>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="production">
+        <label for="production-progress">Pre-production</label>
+        <div class="progress-track">
+          <progress id="production-progress" value="0" max="100" aria-valuetext="Start of pre-production"></progress>
+        </div>
+      </div>
+      <p class="engine">Built on the latest version of Unreal Engine.</p>
+    </footer>
   </div>
-</div>
-
-<div class="timelineLabels">
-  <span>Pre-Production<br>2024–25</span>
-  <span class="active">Production<br>2026</span>
-  <span>Content Build<br>2027–28</span>
-  <span>Release<br>2028</span>
-</div>
-
-</div>
-
-</section>
-
-
-<!-- Progress -->
-
-<section class="section" id="progress">
-
-<div class="sectionGrid">
-
-<article class="card">
-<div class="cardInner">
-
-<h2>Where I Stand — February 2026</h2>
-
-<p class="p">
-
-Rua is now in full production.
-
-The focus is on building a long-term character and interaction
-platform that can support the entire game.
-
-<br><br>
-
-Current priorities:
-
-<br><br>
-
-• Custom character controller<br>
-• Camera grounding and weight<br>
-• Climbing and traversal systems<br>
-• Interaction animation pipeline<br>
-• Modular gameplay architecture<br>
-• World layout and scale testing<br>
-• Lighting identity<br>
-• Audio atmosphere
-
-<br><br>
-
-The goal is to make the core feel right before expanding content.
-
-</p>
-
-</div>
-</article>
-
-
-<article class="card">
-<div class="cardInner">
-
-<h2>What Comes Next</h2>
-
-<p class="p">
-
-Once the foundation is solid, development shifts toward building
-a focused playable slice that demonstrates mood, pacing, and tone.
-
-<br><br>
-
-From there, the world expands carefully with new paths,
-landmarks, narrative beats, and quiet moments.
-
-<br><br>
-
-The guiding rule: keep it honest, restrained, and emotionally grounded.
-
-</p>
-
-</div>
-</article>
-
-</div>
-
-</section>
-
-
-<!-- Vision -->
-
-<section class="section" id="vision">
-
-<div class="sectionGrid">
-
-<article class="card">
-
-<div class="media">
-  <img src="images/orange.png" alt="Landscape mood">
-</div>
-
-<div class="cardInner">
-
-<h2>Vision</h2>
-
-<p class="p">
-
-Rua is about stepping away from constant noise.
-
-It’s about walking through places that feel older than algorithms,
-feeds, and notifications.
-
-<br><br>
-
-The world is fictional, but it draws inspiration from Ireland’s
-coastlines, hills, forests, and remote rural spaces.
-
-</p>
-
-</div>
-</article>
-
-
-<article class="card">
-<div class="cardInner">
-
-<h2>Player Experience</h2>
-
-<p class="p">
-
-This is a slow, grounded journey.
-
-There are no checklists. No grind.
-
-Movement is deliberate.
-Exploration is rewarded with atmosphere.
-Silence is part of the design.
-
-<br><br>
-
-Rua is built for players who enjoy presence,
-patience, and quiet discovery.
-
-</p>
-
-</div>
-</article>
-
-</div>
-
-</section>
-
-
-<footer>
-
-<span>© 2026 Solus Rua</span>
-<span>Built slowly, with intention.</span>
-
-</footer>
-
-
-</main>
-
+  <script>
+    const site = document.querySelector(".site");
+    const pointerGlow = matchMedia("(any-hover: hover) and (prefers-reduced-motion: no-preference)");
+
+    site.addEventListener("pointermove", (event) => {
+      if (!pointerGlow.matches || event.pointerType !== "mouse") return;
+
+      const bounds = site.getBoundingClientRect();
+      site.style.setProperty("--pointer-x", (event.clientX - bounds.left) + "px");
+      site.style.setProperty("--pointer-y", (event.clientY - bounds.top) + "px");
+      site.setAttribute("data-pointer-active", "");
+    });
+
+    const clearGlow = () => site.removeAttribute("data-pointer-active");
+    site.addEventListener("pointerleave", clearGlow);
+    pointerGlow.addEventListener("change", clearGlow);
+  </script>
 </body>
 </html>
